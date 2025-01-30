@@ -1,1 +1,1 @@
-Qualicrop is an ongoing project funded by InnovateUK at University of Lincoln, Fotenix Ltd and Leap Automation.
+Qualicrop is an ongoing project funded by InnovateUK with contribution partners like,  University of Lincoln, Fotenix Ltd and Leap Automation.
