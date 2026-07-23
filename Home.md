@@ -168,7 +168,7 @@ The first evaluation investigates pixel-level multiclass semantic segmentation. 
 <img src="https://github.com/LCAS/Qualicrop/blob/main/images/rgb_gt_classification_recons_3dresnet_MC_both_20260723_211700_images_31_to_35.png" width="1200">
 </p>
 
-**Figure 4.** Representative multiclass semantic segmentation results obtained using reconstruction-aware and classification-aware spectral band selection with the 3D ResNet architecture.
+**Figure 4.** Representative multiclass semantic segmentation results obtained using reconstruction-aware and classification-aware spectral band selection with the 1D ResNet architecture.
 
 ---
 
