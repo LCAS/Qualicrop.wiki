@@ -10,7 +10,7 @@ The modular design allows controlled and repeatable hyperspectral image acquisit
 <img src="https://github.com/LCAS/Qualicrop/blob/main/images/hsi_rig.png" width="600">
 </p>
 
-**Figure 1.** University of Lincoln laboratory hyperspectral imaging platform consisting of a precision motorised scanning stage, Specim FX10e line-scan hyperspectral camera, adjustable height and diffuser-mounted halogen illumination modules and dedicated acquisition software.
+**Figure 1.** University of Lincoln laboratory hyperspectral imaging platform consisting of a precision motorised scanning stage, Specim FX10e line-scan hyperspectral camera, adjustable-height diffuser-mounted halogen illumination modules and dedicated acquisition software.
 
 ---
 
@@ -25,8 +25,7 @@ The imaging platform consists of four major subsystems:
 
 Together, these components provide a complete laboratory imaging platform capable of generating calibrated hyperspectral image cubes suitable for advanced computer vision and machine learning research.
 
-
-
+---
 
 # Acquisition Software
 
@@ -44,7 +43,7 @@ To support both routine laboratory operation and system development, the softwar
 
 ## Camera Connection (Standard User)
 
-The **Camera Connection** tab is designed for routine image acquisition and is intended for researchers who simply need to acquire hyperspectral datasets. It provides a streamlined interface exposing only the controls required during normal laboratory operation, reducing complexity while ensuring repeatable image acquisition.
+The **Camera Connection** tab is designed for routine hyperspectral image acquisition and is intended for researchers who simply need to acquire datasets. It provides a streamlined interface exposing only the controls required during normal laboratory operation while hiding advanced hardware configuration.
 
 The standard interface provides:
 
@@ -53,15 +52,16 @@ The standard interface provides:
 - Automatic stage homing before acquisition.
 - Selection of the scan output directory.
 - Calibration management.
-- Optional saving of calibrated and raw hyperspectral data.
+- Reflectance mode selection.
 - Exposure time adjustment.
 - Frame-rate configuration.
 - Spectral binning.
 - Spatial binning.
 - Capture mode selection.
-- Line-count configuration.
+- User-defined image line count.
 - Start and stop acquisition controls.
-- Live image preview during scanning.
+- Continuous live image preview during scanning.
+- Automatic saving of hyperspectral datasets and associated outputs.
 
 These features enable complete hyperspectral image acquisition without requiring users to modify low-level system parameters.
 
@@ -69,7 +69,7 @@ These features enable complete hyperspectral image acquisition without requiring
 
 ## Rig Control (Advanced User)
 
-The **Rig Control** tab is intended for experienced users responsible for configuring, calibrating and maintaining the imaging platform. This interface exposes lower-level rig parameters that are not required during normal acquisition but are essential during system development, maintenance and hardware integration.
+The **Rig Control** tab is intended for experienced users responsible for configuring, calibrating and maintaining the imaging platform. This interface exposes lower-level rig parameters that are not required during routine acquisition but are essential during system development, maintenance and hardware integration.
 
 Typical advanced functions include:
 
@@ -85,31 +85,77 @@ Separating routine acquisition from advanced rig configuration reduces the risk 
 
 ---
 
-## Calibration
+## Calibration and Image Acquisition
 
-Prior to acquisition, the software supports calibration procedures to ensure accurate and repeatable spectral measurements.
+The imaging platform incorporates a permanently mounted **dual-reference calibration panel** fixed to the translating stage. The calibration target contains two reference materials with nominal reflectance values of **90%** (white reference) and **5%** (dark reference), allowing fully automated radiometric calibration without requiring manual repositioning of calibration standards.
 
-Calibration features include:
+When the **Calibration** option is enabled, each acquisition session automatically performs a complete calibration sequence before scanning the sample. The rig first acquires the **white reference**, followed by the **dark reference**, after which sample acquisition begins automatically.
 
-- White reference calibration.
-- Dark reference calibration.
-- Automatic application of calibration during acquisition.
-- Saving calibration files for future use.
-- Optional saving of raw hyperspectral data.
+The platform combines both:
+
+- **Intrinsic calibration**, using the factory calibration supplied with the Specim FX10e camera.
+- **Extrinsic calibration**, using the white and dark reference images acquired immediately before each scan.
+
+When operating in **Reflectance Mode**, the software additionally applies the **Empirical Line Method (ELM)** to convert radiance measurements into calibrated reflectance values.
+
+All calibration images and associated metadata are automatically stored within the acquisition directory. Output folders are created automatically according to the regular-expression naming convention defined in the `settings.yaml` configuration file, ensuring a consistent directory structure across acquisition sessions.
 
 ---
 
-## Live Acquisition
+## Acquisition Parameters
 
-During scanning, the software reconstructs the incoming line data in real time to generate a live preview image. This allows users to monitor focus, illumination, exposure and sample positioning while acquisition is still in progress.
+The acquisition software exposes the principal camera parameters while automatically synchronising stage motion with the selected acquisition settings.
 
-Real-time visualisation significantly reduces failed acquisitions by allowing imaging parameters to be adjusted before a scan has completed.
+The user can configure:
+
+- Exposure time
+- Number of scan lines
+- Spectral binning
+- Spatial binning
+- Output directory
+- Calibration mode
+- Reflectance mode
+- Raw data saving
+
+The exposure time directly determines the acquisition speed. Once the exposure has been selected, the software automatically adjusts the translation speed of the motorised stage to maintain correct spatial sampling and prevent image distortion during line-scan imaging.
+
+Spectral binning may be configured according to the desired spectral resolution.
+
+| Spectral Binning | Number of Spectral Channels |
+|-----------------:|----------------------------:|
+| 1× | 448 |
+| 2× | 224 |
+| 4× | 112 |
+
+For the adaptive spectral band selection research performed within the QualiCrop project, **1× spectral binning (448 spectral channels)** was selected to preserve the maximum available spectral information throughout optimisation.
+
+---
+
+## Live Acquisition and Data Storage
+
+During acquisition, incoming hyperspectral lines are reconstructed continuously into a two-dimensional preview image, allowing the operator to monitor sample positioning, focus, illumination quality and image formation in real time. The display is updated **line-by-line** throughout the scan, with the total number of reconstructed lines specified by the user according to the required imaging area.
 
 <p align="center">
 <img src="https://github.com/LCAS/Qualicrop/blob/main/images/screen2.png" width="400">
 </p>
 
-**Figure 3.** Real-time preview generated while acquiring a hyperspectral image cube.
+**Figure 3.** Real-time line-by-line reconstruction of the hyperspectral image during acquisition.
+
+After each scan is completed, the software automatically performs several post-processing operations.
+
+For every hyperspectral cube, the software:
+
+- Applies radiometric calibration using the acquired reference images.
+- Applies Empirical Line Method (ELM) reflectance calibration when operating in Reflectance Mode.
+- Stores the hyperspectral image using **Band Interleaved by Line (BIL)** encoding.
+- Stores spectral values in **16-bit signed integer (Int16)** format.
+- Saves all calibration files and acquisition metadata.
+- Generates an RGB visualisation of the acquired scene.
+- Computes the mean spectrum from a **10 × 10 pixel** region located at the image centre.
+- Generates and saves the corresponding spectral profile as a PNG figure.
+- Stores all outputs within the automatically created acquisition folder.
+
+These automatically generated outputs provide immediate visual verification of acquisition quality together with a representative spectral signature for every sample, facilitating both quality assurance and subsequent hyperspectral analysis.
 
 ---
 
@@ -121,13 +167,13 @@ A standard imaging session consists of the following steps:
 2. Connect the Specim FX10e hyperspectral camera.
 3. Connect the motorised scanning stage.
 4. Home the scanning stage.
-5. Select the scan output directory.
-6. Configure exposure time and frame rate.
-7. Configure spectral and spatial binning if required.
-8. Perform white and dark reference calibration.
+5. Select the output directory.
+6. Configure exposure time, image size and spectral binning.
+7. Enable calibration and reflectance mode if required.
+8. Acquire automatic white and dark reference images.
 9. Position the sample within the imaging area.
 10. Start image acquisition.
-11. Monitor the live preview during scanning.
-12. Save the calibrated hyperspectral image cube and associated metadata.
+11. Monitor the continuously reconstructed live preview.
+12. Automatically generate calibrated hyperspectral cubes, RGB visualisations, calibration data and representative spectral plots.
 
-The separation of **Camera Connection** and **Rig Control** provides a clear distinction between routine operation and advanced system configuration, allowing the platform to be used efficiently by both laboratory researchers and system developers.
+The separation of **Camera Connection** and **Rig Control** provides a clear distinction between routine operation and advanced system configuration, allowing the platform to be used efficiently by both laboratory researchers and system developers while maintaining a consistent and repeatable acquisition workflow.
