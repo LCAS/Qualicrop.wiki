@@ -5,7 +5,7 @@ A dedicated desktop application was developed specifically for the University of
 To support both routine laboratory operation and system development, the software is organised into **two user modes**, each accessible through a dedicated tab.
 
 <p align="center">
-<img src="images/screen2.png" width="900">
+<img src="https://github.com/LCAS/Qualicrop/blob/main/images/screen2.png" width="900">
 </p>
 
 **Figure 2.** Main acquisition software interface showing the **Camera Connection** tab used for routine hyperspectral image acquisition.
@@ -76,7 +76,7 @@ During scanning, the software reconstructs the incoming line data in real time t
 Real-time visualisation significantly reduces failed acquisitions by allowing imaging parameters to be adjusted before a scan has completed.
 
 <p align="center">
-<img src="images/screen1.png" width="900">
+<img src="https://github.com/LCAS/Qualicrop/blob/main/images/screen1.png" width="900">
 </p>
 
 **Figure 3.** Real-time preview generated while acquiring a hyperspectral image cube.
