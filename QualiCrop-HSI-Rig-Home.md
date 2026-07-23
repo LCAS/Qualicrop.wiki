@@ -106,7 +106,7 @@ During scanning, the software reconstructs the incoming line data in real time t
 Real-time visualisation significantly reduces failed acquisitions by allowing imaging parameters to be adjusted before a scan has completed.
 
 <p align="center">
-<img src="https://github.com/LCAS/Qualicrop/blob/main/images/screen2.png" width="900">
+<img src="https://github.com/LCAS/Qualicrop/blob/main/images/screen2.png" width="400">
 </p>
 
 **Figure 3.** Real-time preview generated while acquiring a hyperspectral image cube.
