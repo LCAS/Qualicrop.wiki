@@ -160,12 +160,12 @@ The learned spectral configurations are evaluated using multiple computer vision
 
 ---
 
-## Multiclass Semantic Segmentation (3D ResNet)
+## Multiclass Semantic Segmentation (1D ResNet)
 
-The first evaluation investigates pixel-level multiclass semantic segmentation. The figure below compares the RGB visualisation, manually annotated ground truth and predictions generated using reconstruction-aware and classification-aware spectral band selection with the **3D ResNet** architecture.
+The first evaluation investigates pixel-level multiclass semantic segmentation. The figure below compares the RGB visualisation, manually annotated ground truth and predictions generated using reconstruction-aware and classification-aware spectral band selection with the **1D ResNet** architecture.
 
 <p align="center">
-<img src="https://github.com/LCAS/Qualicrop/blob/main/images/rgb_gt_classification_recons_3dresnet_MC_both_20260723_211700_images_31_to_35.png" width="1200">
+<img src="https://github.com/LCAS/Qualicrop/blob/main/images/rgb_gt_classification_recons_1dresnet_MC_both_20260723_211700_images_31_to_35.png" width="1200">
 </p>
 
 **Figure 4.** Representative multiclass semantic segmentation results obtained using reconstruction-aware and classification-aware spectral band selection with the 1D ResNet architecture.
