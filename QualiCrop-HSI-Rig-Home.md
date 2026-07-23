@@ -10,7 +10,7 @@ The modular design allows controlled and repeatable hyperspectral image acquisit
 <img src="https://github.com/LCAS/Qualicrop/blob/main/images/hsi_rig.png" width="600">
 </p>
 
-**Figure 1.** University of Lincoln laboratory hyperspectral imaging platform consisting of a precision motorised scanning stage, Specim FX10e line-scan hyperspectral camera, adjustable diffuser mounted halogen illumination modules and dedicated acquisition software.
+**Figure 1.** University of Lincoln laboratory hyperspectral imaging platform consisting of a precision motorised scanning stage, Specim FX10e line-scan hyperspectral camera, adjustable height and diffuser-mounted halogen illumination modules and dedicated acquisition software.
 
 ---
 
