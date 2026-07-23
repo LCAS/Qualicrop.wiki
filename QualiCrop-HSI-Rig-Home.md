@@ -10,7 +10,7 @@ The modular design allows controlled and repeatable hyperspectral image acquisit
 <img src="https://github.com/LCAS/Qualicrop/blob/main/images/hsi_rig.png" width="600">
 </p>
 
-**Figure 1.** University of Lincoln laboratory hyperspectral imaging platform consisting of a precision motorised scanning stage, Specim FX10e line-scan hyperspectral camera, adjustable LED illumination modules and dedicated acquisition software.
+**Figure 1.** University of Lincoln laboratory hyperspectral imaging platform consisting of a precision motorised scanning stage, Specim FX10e line-scan hyperspectral camera, adjustable diffuser mounted halogen illumination modules and dedicated acquisition software.
 
 ---
 
@@ -20,7 +20,7 @@ The imaging platform consists of four major subsystems:
 
 - **Specim FX10e hyperspectral camera**, providing high-resolution visible and near-infrared line-scan imaging.
 - **Motorised linear scanning stage**, enabling accurate and repeatable movement of the sample beneath the camera.
-- **Adjustable LED illumination system**, providing stable and uniform illumination during image acquisition.
+- **Diffused halogen illumination system**, providing stable and uniform illumination during image acquisition.
 - **Custom acquisition and rig-control software**, integrating camera control, stage motion, calibration and hyperspectral image reconstruction within a single user interface.
 
 Together, these components provide a complete laboratory imaging platform capable of generating calibrated hyperspectral image cubes suitable for advanced computer vision and machine learning research.
