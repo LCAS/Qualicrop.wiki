@@ -1,3 +1,33 @@
+---
+
+# Laboratory Hyperspectral Imaging Platform
+
+The University of Lincoln Hyperspectral Imaging Rig is a laboratory line-scan imaging platform developed for high-resolution acquisition of hyperspectral datasets for agricultural computer vision research. The platform combines a precision motorised scanning stage, a **Specim FX10e** hyperspectral line-scan camera, custom illumination modules and dedicated acquisition software into a single integrated imaging system.
+
+The modular design allows controlled and repeatable hyperspectral image acquisition while providing flexibility for different sample sizes, illumination configurations and future hardware expansion. The platform has been used extensively for acquiring hyperspectral datasets supporting research in semantic segmentation, anomaly detection, spectral band selection and precision agriculture.
+
+<p align="center">
+<img src="https://github.com/LCAS/Qualicrop/blob/main/images/hsi_rig.png" width="600">
+</p>
+
+**Figure 1.** University of Lincoln laboratory hyperspectral imaging platform consisting of a precision motorised scanning stage, Specim FX10e line-scan hyperspectral camera, adjustable LED illumination modules and dedicated acquisition software.
+
+---
+
+# System Overview
+
+The imaging platform consists of four major subsystems:
+
+- **Specim FX10e hyperspectral camera**, providing high-resolution visible and near-infrared line-scan imaging.
+- **Motorised linear scanning stage**, enabling accurate and repeatable movement of the sample beneath the camera.
+- **Adjustable LED illumination system**, providing stable and uniform illumination during image acquisition.
+- **Custom acquisition and rig-control software**, integrating camera control, stage motion, calibration and hyperspectral image reconstruction within a single user interface.
+
+Together, these components provide a complete laboratory imaging platform capable of generating calibrated hyperspectral image cubes suitable for advanced computer vision and machine learning research.
+
+
+
+
 # Acquisition Software
 
 A dedicated desktop application was developed specifically for the University of Lincoln hyperspectral imaging platform. The software provides an integrated interface for controlling both the **Specim FX10e hyperspectral camera** and the **motorised scanning stage**, allowing complete hyperspectral image acquisition from a single application.
