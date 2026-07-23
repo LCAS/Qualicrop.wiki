@@ -12,7 +12,7 @@ QualiCrop is a research project led by the **University of Lincoln** that invest
 
 <td width="35%" align="center">
 
-<img src="images/qualicrop_logo.png" width="320">
+<img src="./images/qualicrop_logo.png" width="320">
 
 </td>
 </tr>
