@@ -23,7 +23,7 @@ QualiCrop is a research project led by the **University of Lincoln** that invest
 # Project Workflow
 
 <p align="center">
-<img src="[images/qualicrop_overview.png](https://github.com/LCAS/Qualicrop/blob/main/images/qualicrop_overview.png)" width="1100">
+<img src="https://github.com/LCAS/Qualicrop/blob/main/images/qualicrop_overview.png" width="1100">
 </p>
 
 **Figure 1.** Overall QualiCrop workflow illustrating laboratory hyperspectral image acquisition, dataset development, manual annotation, adaptive spectral band selection, deep learning model development and deployment of compact multispectral imaging systems for industrial tomato quality inspection.
