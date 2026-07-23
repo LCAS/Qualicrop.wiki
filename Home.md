@@ -147,7 +147,7 @@ Evaluating both architectures enables us to investigate how well the learned spe
 The figure below presents examples of the Gaussian spectral filters learned by the proposed adaptive band selection framework. Each coloured region represents the bandwidth (FWHM) of an individual multispectral filter, while the dashed lines indicate the corresponding centre wavelengths. Together, these filters define the compact multispectral camera configuration used for downstream computer vision tasks.
 
 <p align="center">
-<img src="images/bands_image.png" width="1100">
+<img src="https://github.com/LCAS/Qualicrop/blob/main/images/bands_image.png" width="1100">
 </p>
 
 **Figure 3.** Examples of learned Gaussian spectral filters. The upper row illustrates classification-aware optimisation, while the lower row shows reconstruction-aware optimisation.
@@ -165,7 +165,7 @@ The learned spectral configurations are evaluated using multiple computer vision
 The first evaluation investigates pixel-level multiclass semantic segmentation. The figure below compares the RGB visualisation, manually annotated ground truth and predictions generated using reconstruction-aware and classification-aware spectral band selection with the **3D ResNet** architecture.
 
 <p align="center">
-<img src="images/rgb_gt_classification_recons_3dresnet_MC_both_20260723_211700_images_31_to_35.png" width="1200">
+<img src="https://github.com/LCAS/Qualicrop/blob/main/images/rgb_gt_classification_recons_3dresnet_MC_both_20260723_211700_images_31_to_35.png" width="1200">
 </p>
 
 **Figure 4.** Representative multiclass semantic segmentation results obtained using reconstruction-aware and classification-aware spectral band selection with the 3D ResNet architecture.
@@ -177,7 +177,7 @@ The first evaluation investigates pixel-level multiclass semantic segmentation. 
 The second experiment evaluates pixel-wise anomaly localisation using the selected spectral bands together with the **3D ResNet** model. The results demonstrate that compact multispectral configurations remain capable of accurately identifying anomalous tomato regions despite using only a small subset of the original hyperspectral spectrum.
 
 <p align="center">
-<img src="images/rgb_gt_classification_recons_3dresnet_DET_both_20260723_210647_images_31_to_35.png" width="1200">
+<img src="https://github.com/LCAS/Qualicrop/blob/main/images/rgb_gt_classification_recons_3dresnet_DET_both_20260723_210647_images_31_to_35.png" width="1200">
 </p>
 
 **Figure 5.** Example anomaly localisation results obtained using the 3D ResNet architecture for both reconstruction-aware and classification-aware spectral band selection.
@@ -189,7 +189,7 @@ The second experiment evaluates pixel-wise anomaly localisation using the select
 To evaluate whether the learned spectral configurations generalise across different network architectures, the same selected wavelengths are also evaluated using a **1D ResNet**, which operates directly on individual pixel spectra without explicitly modelling neighbouring spatial information.
 
 <p align="center">
-<img src="images/rgb_gt_classification_recons_1dresnet_DET_both_20260723_190529_images_31_to_35.png" width="1200">
+<img src="https://github.com/LCAS/Qualicrop/blob/main/images/rgb_gt_classification_recons_1dresnet_DET_both_20260723_190529_images_31_to_35.png" width="1200">
 </p>
 
 **Figure 6.** Representative anomaly localisation results obtained using the 1D ResNet architecture with reconstruction-aware and classification-aware spectral band selection.
