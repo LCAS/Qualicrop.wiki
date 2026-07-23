@@ -107,7 +107,7 @@ The annotation process follows a rigorous quality assurance procedure to ensure 
 Current semantic classes include healthy tomato tissue together with multiple surface anomaly categories, vegetation and specular reflections. The annotation framework is continually refined as new acquisition sessions and research objectives are incorporated into the project.
 
 <p align="center">
-<img src="images/annotation_image.png" width="900">
+<img src="https://github.com/LCAS/Qualicrop/blob/main/images/annotation_image.png" width="900">
 </p>
 
 **Figure 2.** Example of pixel-level semantic annotation performed using the University of Lincoln CVAT server.
